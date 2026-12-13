@@ -1,16 +1,19 @@
 version: 2
 updates:
+  # 保守モードのため月次。schedule は version updates だけに効く。
+  # nix と SHA 固定の actions は Dependabot alerts の対象外なので、脆弱性修正もこの月次更新で入る。
+
   # Nix flake inputs（flake.lock の nixpkgs 等を追従。このリポジトリでは本命）
   - package-ecosystem: nix
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
 
   # GitHub Actions（CodeQL 等のワークフローを入れたら本命になる）
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       actions:
         patterns:
@@ -20,4 +23,4 @@ updates:
   - package-ecosystem: gomod
     directory: /cmd/mdidx
     schedule:
-      interval: weekly
+      interval: monthly
