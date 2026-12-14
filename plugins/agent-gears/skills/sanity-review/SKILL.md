@@ -86,6 +86,7 @@ Use context explicitly supplied for this review first, including a named file; r
 If supplied material is supplemental or partial, seek additional context only as needed to assess the requested decisions; supplying a status report does not itself exclude an exported context.
 Honor an explicit restriction to particular sources, and do not search every source merely to claim completeness.
 When no context is supplied, check relevant PR conversation-context comments and the conventional local `.dev/contexts/{sanitized target branch}.md` if available before concluding that context is absent.
+If that file is missing or records another branch, also look for another `.dev/contexts/` file whose heading and `Branch` name the target branch, such as one export saved under a distinct filename after a collision.
 Use these same sources for any needed additional discovery.
 Comments shared by [conversation-context-export](../conversation-context-export/SKILL.md) use the first heading `# {branch name} 対話コンテキスト`; use that as a discovery cue, then validate provenance.
 Sanitization replaces each of `/ \ : * ? " < > |` with `-`.
