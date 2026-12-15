@@ -101,7 +101,13 @@ To add/split/merge areas, edit this file by hand.
 - Cross-cutting middleware/filters (auth etc.) form 1 area.
 - Realtime communication such as WebSocket forms 1 area.
 - Area names become part of file names, so keep them to alphanumerics, hyphens, and
-  underscores — no path separators or spaces.
+  underscores — no path separators or spaces. Do not use `targets` or `checklist`.
+
+**When area reports exist without targets.md:**
+Reports from named-area investigations (see the start of step 2) may already exist.
+Compare each report's investigated scope with the detected areas. If a report covers
+exactly a detected area, use the report's name as that area's H2 heading; otherwise
+give the area a different name, so a partly investigated area counts as uninvestigated.
 
 **When updating targets.md:**
 If targets.md already exists, read it with the Read tool and compare with the new scan.
