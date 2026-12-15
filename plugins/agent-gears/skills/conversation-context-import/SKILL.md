@@ -40,6 +40,7 @@ For a general request to load context, list `.dev/contexts/*.md` and select as f
 - Otherwise, look for other files that record the current branch, such as one saved under a distinct filename after a collision.
   Load it if there is exactly one; if there are several, present them and ask which to load.
 - Do not treat a file that records another branch or no identifiable branch as the current branch's record, whatever its filename.
+  Present a file with no identifiable branch only as a candidate, and read its contents only if the user selects it, even when it is the only candidate.
 - If no file records the current branch, use the request, filenames, and recorded branches to identify relevant context.
   If the target is unclear, present the candidates and ask only what is needed to identify it before reading their contents.
   Do not load all other branches' files by default.
