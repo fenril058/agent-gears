@@ -49,8 +49,8 @@ If the user asked to investigate specific areas and targets.md or checklist.md i
 missing, do not generate the missing file for that request alone: both cover the whole
 repository, and a named area does not need them. Investigate from the paths the user
 named, apply [CHECKLIST.md](CHECKLIST.md) directly where the working copy is missing,
-and name the report following the area-name rule below. Generate the missing files as
-below when the user asks for them or for an investigation not limited to named areas.
+and name the report as in "Report names and progress" below. Generate the missing files
+as below when the user asks for them or for an investigation not limited to named areas.
 
 #### If targets.md is missing, or the user said "update the target list"
 
@@ -103,11 +103,12 @@ To add/split/merge areas, edit this file by hand.
 - Area names become part of file names, so keep them to alphanumerics, hyphens, and
   underscores — no path separators or spaces. Do not use `targets` or `checklist`.
 
-**When area reports exist without targets.md:**
-Reports from named-area investigations (see the start of step 2) may already exist.
-Compare each report's investigated scope with the detected areas. If a report covers
-exactly a detected area, use the report's name as that area's H2 heading; otherwise
-give the area a different name, so a partly investigated area counts as uninvestigated.
+**Report names and progress:**
+Step 3 judges progress by report names, so a report named after an area means the whole
+area was investigated. Name a report after a targets.md area only when it covers exactly
+that area; give a report of any other scope a name that no H2 heading or other report
+uses. When adding H2 headings to targets.md, reuse an existing report's name only for
+the area that report covers exactly.
 
 **When updating targets.md:**
 If targets.md already exists, read it with the Read tool and compare with the new scan.
@@ -309,7 +310,7 @@ git rev-parse --short HEAD
 
 Read [REPORT-TEMPLATE.md](REPORT-TEMPLATE.md) in the same directory as this SKILL.md
 and write the report in its structure to `.dev/codepatrol/{area}.md` with the Write
-tool.
+tool, naming it as in "Report names and progress" in step 2.
 
 After writing, report a summary of the findings to the user.
 
