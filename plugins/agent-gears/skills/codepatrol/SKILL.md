@@ -45,6 +45,13 @@ Check the existence of:
 
 ### Step 2: Initial setup
 
+If the user asked to investigate specific areas and targets.md or checklist.md is
+missing, do not generate the missing file for that request alone: both cover the whole
+repository, and a named area does not need them. Investigate from the paths the user
+named, apply [CHECKLIST.md](CHECKLIST.md) directly where the working copy is missing,
+and name the report following the area-name rule below. Generate the missing files as
+below when the user asks for them or for an investigation not limited to named areas.
+
 #### If targets.md is missing, or the user said "update the target list"
 
 Scan the server-side entry points and auto-generate the target list. Auto-detection is
@@ -143,8 +150,7 @@ to report findings — those go to the report). Respect this boundary at generat
 
 #### If checklist.md already exists (update)
 
-When the user says "update the checklist", or before using an existing
-`.dev/codepatrol/checklist.md` in an investigation:
+When the user says "update the checklist":
 
 1. Read the existing `.dev/codepatrol/checklist.md` with the Read tool.
 2. Re-scan the repository's mechanisms and add/update perspectives (following "If
@@ -154,7 +160,13 @@ When the user says "update the checklist", or before using an existing
    to report findings that crept in) into spec facts or neutral perspectives, or
    delete it. Do this together with the perspective updates.
 
+Using an existing checklist.md in an investigation does not require this re-scan.
+Step 4 checks it against the boundary and fixes discrepancies found in the investigated
+area.
+
 ### Step 3: Check progress and pick a target
+
+If the user named areas and targets.md is missing (see step 2), skip this step.
 
 1. Read `.dev/codepatrol/targets.md` with the Read tool.
 2. Parse the H2 headings to get the list of all area names.
@@ -173,16 +185,20 @@ flow below.
 Ask the user which area to re-investigate.
 
 **If there are uninvestigated areas:**
-Let the user choose with the AskUserQuestion tool. Prioritize areas involving
-authorization, authentication, and outbound communication. If there are too many
-uninvestigated areas for the 2–4 options, first ask how to narrow down (propose the
-next one / name an area directly / revisit targets.md).
+If the user left the choice to you (for example "pick the next one" or "go through the
+remaining areas"), choose an area yourself and tell the user which one and why.
+Otherwise, propose candidates and ask the user to choose. Either way, prioritize areas
+involving authorization, authentication, and outbound communication.
 
 ### Step 4: Run the investigation
 
-1. Read `.dev/codepatrol/checklist.md` with the Read tool.
+1. Read `.dev/codepatrol/checklist.md` with the Read tool, or
+   [CHECKLIST.md](CHECKLIST.md) for a named area without a working copy (see step 2).
+   If text crossing the boundary in [checklist-vs-report.md](checklist-vs-report.md)
+   has crept into the working copy, rewrite it into spec facts or neutral perspectives,
+   or delete it, before applying the checklist.
 2. Read the code of the selected area:
-   - start from the file paths recorded in targets.md
+   - start from the file paths recorded in targets.md or named by the user
    - explore related files with Glob/Grep as needed
    - follow the data flow: entry point → internal logic → data layer
 3. Apply each checklist perspective:
@@ -231,7 +247,7 @@ Pass through any user requirements on rounds or consultant selection; otherwise 
 The point is an independent path through the same area, not an investigator working in
 the dark. Give it everything it needs to investigate the area on its own:
 
-- the selected area and its target paths/files (from targets.md)
+- the selected area and its target paths/files (from targets.md or the user's request)
 - the repository's own instructions
 - neutral security-mechanism facts (e.g. from checklist.md's mechanism summary)
 - the applicable checklist perspectives for this area

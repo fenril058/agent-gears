@@ -12,7 +12,7 @@ targets.md の記述に加え、実際にコードを読んで把握した構成
 
 ## 発見事項
 
-<!-- 作業用checklist.md（.dev/codepatrol/checklist.md）の各観点カテゴリをH3見出しとして列挙する。
+<!-- 作業用checklist.md（.dev/codepatrol/checklist.md。作業用コピーがない指定領域の調査ではCHECKLIST.md）の各観点カテゴリをH3見出しとして列挙する。
 各カテゴリについて、以下の3状態のいずれかを明記する:
 
 - 問題なし: 確認した内容と問題がない理由を簡潔に記載
